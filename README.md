@@ -171,9 +171,14 @@ If you find an issue, feel free to create an issue on GitHub or a pull request.
 
 ### Credits
 
-This extension was created by [Benni Mack](https://github.com/bmack) in 2026 for [b13 GmbH](https://b13.com),
-to solve [Forge #107564](https://forge.typo3.org/issues/107564). The idea of flushing caches in the future was
-inspired by [inspiredminds/contao-future-cache-invalidation](https://github.com/inspiredminds/contao-future-cache-invalidation),
+Future Cache Tags was created by Benni Mack and is maintained by
+[b13 GmbH](https://b13.com/?utm_source=readme&utm_medium=referral&utm_campaign=future-cache-tags), Stuttgart, Germany.
+
+It solves [Forge #107564](https://forge.typo3.org/issues/107564). The idea of flushing
+caches in the future was inspired by [inspiredminds/contao-future-cache-invalidation](https://github.com/inspiredminds/contao-future-cache-invalidation),
 which solves the same problem for Contao with delayed Messenger messages.
 
-[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you) that help us deliver value in client projects. As part of the way we work, we focus on testing and best practices to ensure long-term performance, reliability, and results in all our code.
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=readme&utm_medium=referral&utm_campaign=future-cache-tags)
+that help us deliver value in client projects. As part of our work, we focus on
+testing and best practices to ensure long-term performance, reliability, and
+results in all our code.
