@@ -14,6 +14,8 @@ namespace B13\FutureCacheTags\Schedule;
 
 use B13\FutureCacheTags\Cache\CacheFlushAdapterInterface;
 use B13\FutureCacheTags\Cache\FlushTarget;
+use B13\FutureCacheTags\Event\AfterScheduledCachesFlushedEvent;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Locking\Exception\LockAcquireWouldBlockException;
 use TYPO3\CMS\Core\Locking\LockFactory;
@@ -24,6 +26,9 @@ use TYPO3\CMS\Core\Locking\LockingStrategyInterface;
  * of all due records are merged, so a tag shared by five records is flushed
  * once. Afterwards every record is synced again, which schedules its next
  * due date (the endtime after the starttime passed) or removes it.
+ *
+ * AfterScheduledCachesFlushedEvent tells other extensions which caches were
+ * flushed, as the "clearCachePostProc" hooks of DataHandler do not run here.
  */
 final class DueRecordProcessor
 {
@@ -33,6 +38,7 @@ final class DueRecordProcessor
         private readonly CacheFlushAdapterInterface $cacheFlushAdapter,
         private readonly LockFactory $lockFactory,
         private readonly LoggerInterface $logger,
+        private readonly EventDispatcherInterface $eventDispatcher,
     ) {
     }
 
@@ -64,6 +70,7 @@ final class DueRecordProcessor
                 $this->recordScheduler->sync($record->table, $record->uid, $now, false);
             }
             if ($records !== []) {
+                $this->eventDispatcher->dispatch(new AfterScheduledCachesFlushedEvent($flushTarget, $records));
                 $this->logger->info('Flushed the caches of {count} scheduled records', [
                     'count' => count($records),
                     'tags' => $flushTarget->getTagsByGroup(),

@@ -1,0 +1,16 @@
+{
+    "name": "b13/test-flushed-event-listener",
+    "type": "typo3-cms-extension",
+    "description": "Records AfterScheduledCachesFlushedEvent in functional tests",
+    "license": "GPL-2.0-or-later",
+    "autoload": {
+        "psr-4": {
+            "B13\\TestFlushedEventListener\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "test_flushed_event_listener"
+        }
+    }
+}

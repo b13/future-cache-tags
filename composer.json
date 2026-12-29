@@ -64,7 +64,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "B13\\FutureCacheTags\\Tests\\": "Tests/"
+            "B13\\FutureCacheTags\\Tests\\": "Tests/",
+            "B13\\TestFlushedEventListener\\": "Tests/Functional/Fixtures/Extensions/test_flushed_event_listener/Classes/"
         }
     },
     "extra": {
