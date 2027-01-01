@@ -134,6 +134,30 @@ The transport must support delayed messages (doctrine, amqp, redis). The message
 "process what is due now", so duplicate or late messages do no harm, and the cron worker can
 run alongside as a safety net.
 
+## Reacting to flushed caches
+
+The worker flushes the caches through the CacheManager, not through DataHandler, so the
+`clearCachePostProc` hooks of other extensions do not run at the due date. After every run
+that flushed caches, the worker dispatches `B13\FutureCacheTags\Event\AfterScheduledCachesFlushedEvent`
+with the flushed tags, the flushed cache groups and the records that were due. Listen to it to
+re-render static files or to purge a reverse proxy:
+
+```php
+use B13\FutureCacheTags\Event\AfterScheduledCachesFlushedEvent;
+use TYPO3\CMS\Core\Attribute\AsEventListener;
+
+final class PurgeProxyListener
+{
+    #[AsEventListener]
+    public function __invoke(AfterScheduledCachesFlushedEvent $event): void
+    {
+        $tags = $event->getTags();       // tags of the "pages" cache group
+        $groups = $event->getGroups();   // "pages" or "all", if a whole group was flushed
+        // ...
+    }
+}
+```
+
 ## Commands
 
 | Command                                   | Description                                                                 |

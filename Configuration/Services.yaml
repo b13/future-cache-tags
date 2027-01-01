@@ -8,6 +8,7 @@ services:
     resource: '../Classes/*'
     exclude:
       - '../Classes/Cache/FlushTarget.php'
+      - '../Classes/Event/*'
       - '../Classes/Messenger/ProcessDueRecordsMessage.php'
       - '../Classes/Schedule/ProcessingResult.php'
       - '../Classes/Schedule/ScheduledRecord.php'
